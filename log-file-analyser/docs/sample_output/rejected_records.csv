@@ -1,0 +1,6 @@
+file,line,reason
+access_sample.log,2610,does not match log format
+access_sample.log,2681,empty line
+access_sample.log,2755,invalid IP address
+access_sample.log,3378,does not match log format
+access_sample.log,4732,invalid timestamp

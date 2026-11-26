@@ -1,0 +1,12 @@
+metric,value
+total_requests,5232
+unique_clients,255
+unique_paths,21
+error_count,323
+error_rate_percent,6.17
+server_error_rate_percent,0.82
+total_bytes,124960658
+first_seen,2026-10-01T08:00:00+11:00
+last_seen,2026-10-01T11:33:10+11:00
+peak_hour,2026-10-01 10:00 +1100
+peak_hour_requests,1455
