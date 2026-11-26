@@ -1,0 +1,25 @@
+# Detection rules for the Log File Analyser.
+# Every key is optional; missing keys use the built-in defaults.
+# Unknown keys are rejected so typos are caught.
+
+top_n: 10                         # rows in "top clients" / "top paths"
+error_rate_warning_percent: 5     # highlight the report above this error rate
+
+detection:
+  failed_login:                   # password guessing / credential stuffing
+    threshold: 10                 # this many failures from one client...
+    window_seconds: 300           # ...within this many seconds
+    statuses: [401, 403]
+
+  request_rate:                   # aggressive bot or simple flood
+    threshold: 120                # more than this many requests...
+    window_seconds: 60            # ...within this many seconds
+
+  sensitive_paths:                # paths attackers probe for (prefix match)
+    - /wp-admin
+    - /wp-login.php
+    - /.env
+    - /.git
+    - /phpmyadmin
+    - /admin
+    - /server-status
