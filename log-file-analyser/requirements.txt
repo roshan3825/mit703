@@ -1,0 +1,10 @@
+# Runtime dependencies (pinned). Python 3.10 or later.
+PyYAML==6.0.3          # MIT licence - reads config/rules.yaml with safe_load
+Jinja2==3.1.6          # BSD-3-Clause - HTML report with auto-escaping
+MarkupSafe==3.0.3      # BSD-3-Clause - escaping library used by Jinja2
+matplotlib==3.10.9     # Matplotlib licence (PSF-based) - hourly traffic chart
+python-dotenv==1.2.3   # BSD-3-Clause - loads LOGANALYSER_SALT from .env
+
+# Testing
+pytest==9.1.1          # MIT licence
+pytest-cov==7.1.0      # MIT licence
