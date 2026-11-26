@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log Analysis Report</title>
+<style>
+  :root { --ink:#1d2430; --muted:#5b6473; --line:#dde2e8; --bg:#f6f7f9; --accent:#3b6ea5; --warn:#c8553d; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); margin:0; }
+  main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; }
+  .meta { color: var(--muted); font-size: .9rem; }
+  .tiles { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:12px; margin-top:20px; }
+  .tile { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .tile .label { color:var(--muted); font-size:.8rem; }
+  .tile .value { font-size:1.4rem; font-weight:600; margin-top:4px; }
+  .tile.warn .value { color: var(--warn); }
+  table { width:100%; border-collapse: collapse; background:#fff; border:1px solid var(--line); font-size:.9rem; }
+  th, td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--line); vertical-align: top; }
+  th { background:#eef1f5; font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  code { font-size:.85rem; word-break: break-all; }
+  .chart img { width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:8px; }
+  .note { background:#fff; border-left:4px solid var(--accent); padding:8px 12px; font-size:.9rem; }
+  .note.warn { border-color: var(--warn); }
+  .grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap:16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Log Analysis Report</h1>
+  <p class="meta">Generated {{ run.generated_at }} from {{ run.input_files | length }} file(s):
+    {{ run.input_files | join(", ") }}</p>
+
+  <p class="note">
+    {% if run.ips_pseudonymised %}Client IP addresses are pseudonymised (HMAC-SHA256).{% else %}<strong>Raw IP addresses are shown</strong> because pseudonymisation was turned off.{% endif %}
+    {% if run.query_strings_removed %}Query strings were removed from URLs.{% endif %}
+  </p>
+
+  <div class="tiles">
+    <div class="tile"><div class="label">Requests</div><div class="value">{{ "{:,}".format(summary.total_requests) }}</div></div>
+    <div class="tile{% if high_error_rate %} warn{% endif %}"><div class="label">Error rate (4xx + 5xx)</div><div class="value">{{ summary.error_rate_percent }}%</div></div>
+    <div class="tile"><div class="label">Server errors (5xx)</div><div class="value">{{ summary.server_error_rate_percent }}%</div></div>
+    <div class="tile"><div class="label">Unique clients</div><div class="value">{{ "{:,}".format(summary.unique_clients) }}</div></div>
+    <div class="tile{% if alerts %} warn{% endif %}"><div class="label">Suspicious-activity alerts</div><div class="value">{{ alerts | length }}</div></div>
+    <div class="tile"><div class="label">Rejected lines</div><div class="value">{{ "{:,}".format(run.lines_rejected) }}</div></div>
+  </div>
+
+  {% if high_error_rate %}
+  <p class="note warn">Error rate is above the configured warning level of {{ run.error_rate_warning_percent }}%.</p>
+  {% endif %}
+
+  <h2>Traffic per hour</h2>
+  <p class="meta">Period {{ summary.first_seen }} to {{ summary.last_seen }}. Peak hour {{ summary.peak_hour }} with {{ summary.peak_hour_requests }} requests.</p>
+  {% if chart %}
+  <div class="chart"><img alt="Bar chart of requests and errors per hour" src="data:image/png;base64,{{ chart }}"></div>
+  {% else %}
+  <p class="meta">Chart not available. See hourly_traffic.csv.</p>
+  {% endif %}
+
+  <h2>Suspicious activity</h2>
+  {% if alerts %}
+  <table>
+    <tr><th>Rule</th><th>Client</th><th>First seen</th><th>Last seen</th><th class="num">Count</th><th>Detail</th></tr>
+    {% for a in alerts %}
+    <tr>
+      <td>{{ a.rule }}</td><td><code>{{ a.ip }}</code></td>
+      <td>{{ a.first_seen.strftime("%Y-%m-%d %H:%M:%S") }}</td><td>{{ a.last_seen.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+      <td class="num">{{ a.count }}</td>
+      <td>{{ a.detail }}{% if a.example_paths %}<br><code>{{ a.example_paths | join(" ") }}</code>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="meta">No rule was triggered.</p>
+  {% endif %}
+
+  <div class="grid2">
+    <div>
+      <h2>Status codes</h2>
+      <table>
+        <tr><th>Status</th><th class="num">Requests</th><th class="num">Share</th></tr>
+        {% for status, count in status_counts %}
+        <tr><td>{{ status }}</td><td class="num">{{ "{:,}".format(count) }}</td><td class="num">{{ "%.1f" | format(100 * count / total) }}%</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+    <div>
+      <h2>Top clients</h2>
+      <table>
+        <tr><th>Client</th><th class="num">Requests</th></tr>
+        {% for ip, count in top_ips %}
+        <tr><td><code>{{ ip }}</code></td><td class="num">{{ "{:,}".format(count) }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h2>Top paths</h2>
+      <table>
+        <tr><th>Path</th><th class="num">Requests</th></tr>
+        {% for path, count in top_paths %}
+        <tr><td><code>{{ path }}</code></td><td class="num">{{ "{:,}".format(count) }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+    <div>
+      <h2>Paths causing most errors</h2>
+      <table>
+        <tr><th>Path</th><th class="num">Errors</th></tr>
+        {% for path, count in top_error_paths %}
+        <tr><td><code>{{ path }}</code></td><td class="num">{{ "{:,}".format(count) }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+  <h2>Data quality</h2>
+  <p class="meta">{{ "{:,}".format(run.lines_read) }} lines read, {{ "{:,}".format(run.lines_parsed) }} parsed, {{ "{:,}".format(run.lines_rejected) }} rejected. Line numbers are in rejected_records.csv.</p>
+  {% if run.reject_reasons %}
+  <table>
+    <tr><th>Reason</th><th class="num">Lines</th></tr>
+    {% for reason, count in run.reject_reasons.items() %}
+    <tr><td>{{ reason }}</td><td class="num">{{ count }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</main>
+</body>
+</html>
