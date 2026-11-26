@@ -70,3 +70,11 @@ def test_out_of_order_records_are_still_counted_in_window():
 
 def test_normal_traffic_raises_no_alerts():
     assert run(make_record(ip=f"c{i}", seconds=i) for i in range(50)) == []
+
+def test_backup_path_is_flagged_by_shipped_rules():
+    from pathlib import Path
+    from loganalyser.config import load_config
+    rules = load_config(Path(__file__).parent.parent / "config" / "rules.yaml").rules
+    detector = SuspiciousActivityDetector(rules)
+    detector.inspect(make_record(ip="scan", path="/backup.zip", status=404))
+    assert [a.rule for a in detector.alerts()] == ["sensitive_path"]
