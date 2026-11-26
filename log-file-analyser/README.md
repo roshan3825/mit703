@@ -147,7 +147,7 @@ Open `docs/sample_output/report.html` in a browser to see the full report.
 ## Testing
 
 ```bash
-pytest                               # 77 tests
+pytest                               # 78 tests
 pytest --cov=loganalyser             # with coverage (97% at submission)
 ```
 
