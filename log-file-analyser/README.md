@@ -35,7 +35,7 @@ log-file-analyser/
 ├── scripts/generate_sample_logs.py   # synthetic test data
 ├── sample_logs/access_sample.log     # 5,237 synthetic lines incl. attacks and bad lines
 ├── docs/sample_output/         # output of the example run below
-├── tests/                      # pytest suite (77 tests)
+├── tests/                      # pytest suite (78 tests)
 ├── requirements.txt
 ├── .env.example
 └── pyproject.toml              # ruff and pytest settings
