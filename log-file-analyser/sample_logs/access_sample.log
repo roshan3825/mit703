@@ -2607,7 +2607,7 @@
 203.0.113.157 - - [01/Oct/2026:09:53:12 +1100] "GET /about HTTP/1.1" 200 43716 "-" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Mobile/15E148"
 203.0.113.215 - - [01/Oct/2026:09:53:13 +1100] "GET /products HTTP/1.1" 200 27767 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0"
 192.0.2.32 - - [01/Oct/2026:09:53:16 +1100] "GET /contact HTTP/1.1" 304 16905 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15"
-198.51.100.7 - - [01/Oct/2026:10:00:00 +1100] "GET / HTTP/1.1" 200
+
 203.0.113.138 - - [01/Oct/2026:09:53:16 +1100] "POST /login HTTP/1.1" 200 34741 "-" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Mobile/15E148"
 192.0.2.172 - - [01/Oct/2026:09:53:17 +1100] "GET /contact HTTP/1.1" 200 10631 "-" "curl/8.5.0"
 192.0.2.29 - - [01/Oct/2026:09:53:24 +1100] "GET /api/items HTTP/1.1" 200 38331 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0"
@@ -2678,7 +2678,6 @@
 198.51.100.239 - - [01/Oct/2026:09:56:13 +1100] "GET /static/app.css HTTP/1.1" 200 14600 "-" "curl/8.5.0"
 203.0.113.98 - - [01/Oct/2026:09:56:17 +1100] "GET /products HTTP/1.1" 200 25503 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15"
 198.51.100.74 - - [01/Oct/2026:09:56:19 +1100] "GET /about HTTP/1.1" 200 19205 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0"
-
 198.51.100.4 - - [01/Oct/2026:09:56:24 +1100] "GET /images/logo.png HTTP/1.1" 304 7010 "-" "curl/8.5.0"
 198.51.100.188 - - [01/Oct/2026:09:56:29 +1100] "GET /api/items HTTP/1.1" 200 46938 "-" "curl/8.5.0"
 203.0.113.202 - - [01/Oct/2026:09:56:31 +1100] "GET /index.html HTTP/1.1" 200 41307 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15"
@@ -2752,7 +2751,7 @@
 203.0.113.228 - - [01/Oct/2026:09:59:11 +1100] "GET /contact HTTP/1.1" 200 32068 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0"
 192.0.2.86 - - [01/Oct/2026:09:59:14 +1100] "GET /about HTTP/1.1" 200 49644 "-" "curl/8.5.0"
 203.0.113.133 - - [01/Oct/2026:09:59:14 +1100] "GET /index.html HTTP/1.1" 200 37775 "-" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Mobile/15E148"
-999.1.1.1 - - [01/Oct/2026:10:00:00 +1100] "GET / HTTP/1.1" 200 12 "-" "x"
+198.51.100.7 - - [01/Oct/2026:10:00:00 +1100] "GET / HTTP/1.1" 200
 198.51.100.152 - - [01/Oct/2026:09:59:18 +1100] "GET /static/app.js HTTP/1.1" 200 40486 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0"
 192.0.2.198 - - [01/Oct/2026:09:59:26 +1100] "GET /contact HTTP/1.1" 200 34368 "-" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Mobile/15E148"
 192.0.2.59 - - [01/Oct/2026:09:59:30 +1100] "GET /images/logo.png HTTP/1.1" 200 39973 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15"
@@ -3499,6 +3498,7 @@ this is not a log line
 192.0.2.249 - - [01/Oct/2026:10:30:04 +1100] "GET /images/logo.png HTTP/1.1" 200 17752 "-" "curl/8.5.0"
 198.51.100.23 - - [01/Oct/2026:10:30:04 +1100] "GET /.git/config HTTP/1.1" 404 150 "-" "zgrab/0.x"
 203.0.113.237 - - [01/Oct/2026:10:30:05 +1100] "GET /blog/post-1 HTTP/1.1" 200 9408 "-" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Mobile/15E148"
+198.51.100.23 - - [01/Oct/2026:10:30:05 +1100] "GET /backup.zip HTTP/1.1" 404 150 "-" "zgrab/0.x"
 203.0.113.90 - - [01/Oct/2026:10:30:06 +1100] "GET /products/42 HTTP/1.1" 200 10890 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0"
 192.0.2.152 - - [01/Oct/2026:10:30:13 +1100] "GET /blog/post-1 HTTP/1.1" 200 2180 "-" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Mobile/15E148"
 203.0.113.157 - - [01/Oct/2026:10:30:17 +1100] "GET /static/app.css HTTP/1.1" 200 34748 "-" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Mobile/15E148"
@@ -4728,8 +4728,8 @@ this is not a log line
 192.0.2.95 - - [01/Oct/2026:11:11:57 +1100] "GET /blog HTTP/1.1" 200 33744 "-" "curl/8.5.0"
 198.51.100.7 - - [01/Oct/2026:11:11:59 +1100] "GET /products HTTP/1.1" 200 11368 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15"
 203.0.113.214 - - [01/Oct/2026:11:12:02 +1100] "GET /about HTTP/1.1" 200 10462 "-" "curl/8.5.0"
+203.0.113.9 - - [32/Foo/2026:99:99:99 +1100] "GET / HTTP/1.1" 200 12 "-" "x"999.1.1.1 - - [01/Oct/2026:10:00:00 +1100] "GET / HTTP/1.1" 200 12 "-" "x"
 198.51.100.37 - - [01/Oct/2026:11:12:07 +1100] "GET /static/app.css HTTP/1.1" 200 37998 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0"
-203.0.113.9 - - [32/Foo/2026:99:99:99 +1100] "GET / HTTP/1.1" 200 12 "-" "x"
 203.0.113.99 - - [01/Oct/2026:11:12:10 +1100] "GET /blog HTTP/1.1" 200 30565 "-" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Mobile/15E148"
 203.0.113.148 - - [01/Oct/2026:11:12:10 +1100] "GET /api/items HTTP/1.1" 200 36676 "-" "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Mobile/15E148"
 198.51.100.198 - - [01/Oct/2026:11:12:12 +1100] "GET / HTTP/1.1" 200 45426 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0"

@@ -24,10 +24,10 @@ AGENTS = ["Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0",
           "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) Safari/605.1.15",
           "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Mobile/15E148",
           "curl/8.5.0"]
-PROBE_PATHS = ["/.env", "/wp-admin/", "/wp-login.php", "/phpmyadmin/", "/.git/config"]
+PROBE_PATHS = ["/.env", "/wp-admin/", "/wp-login.php", "/phpmyadmin/", "/.git/config", "/backup.zip"]
 MALFORMED = [
     "this is not a log line",
-    '203.0.113.9 - - [32/Foo/2026:99:99:99 +1100] "GET / HTTP/1.1" 200 12 "-" "x"',
+    '203.0.113.9 - - [32/Foo/2026:99:99:99 +1100] "GET / HTTP/1.1" 200 12 "-" "x"'
     '999.1.1.1 - - [01/Oct/2026:10:00:00 +1100] "GET / HTTP/1.1" 200 12 "-" "x"',
     '198.51.100.7 - - [01/Oct/2026:10:00:00 +1100] "GET / HTTP/1.1" 200',
     "",

@@ -1,4 +1,4 @@
 rule,client,first_seen,last_seen,count,detail,example_paths
 request_rate,ip-53d7f1691ac1,2026-10-01T11:00:00+11:00,2026-10-01T11:00:39+11:00,200,peak 200 requests within 60s,
 failed_login,ip-083182e00cde,2026-10-01T10:00:00+11:00,2026-10-01T10:02:00+11:00,25,peak 25 failed responses within 300s,
-sensitive_path,ip-364bcf9ec5dd,2026-10-01T10:30:00+11:00,2026-10-01T10:30:04+11:00,5,5 requests to sensitive paths,/.env /wp-admin/ /wp-login.php /phpmyadmin/ /.git/config
+sensitive_path,ip-364bcf9ec5dd,2026-10-01T10:30:00+11:00,2026-10-01T10:30:05+11:00,6,6 requests to sensitive paths,/.env /wp-admin/ /wp-login.php /phpmyadmin/ /.git/config
